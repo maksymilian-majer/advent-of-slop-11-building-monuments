@@ -1,22 +1,115 @@
 <!doctype html>
-<html lang="en">
+<html lang="pl">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>My Advent of AI Slop entry</title>
-    <meta name="description" content="Made for Advent of AI Slop, December 2026." />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0c1723" />
+    <title>Kurierom tatrzańskim · Giewont 1939–1945</title>
+    <meta name="description" content="Wypiętrz Tatry i odsłoń wirtualny pomnik kurierów, którzy podczas II wojny światowej przenosili meldunki i przeprowadzali ludzi przez góry." />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="My Advent of AI Slop entry" />
-    <meta property="og:description" content="Made for Advent of AI Slop, December 2026." />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:title" content="Kurierom tatrzańskim · Giewont 1939–1945" />
+    <meta property="og:description" content="Wypiętrz Tatry i odsłoń wirtualny pomnik kurierów, którzy podczas II wojny światowej przenosili meldunki i przeprowadzali ludzi przez góry." />
     <meta property="og:url" content="%VITE_SITE_URL%/" />
     <meta property="og:image" content="%VITE_SITE_URL%/preview.png" />
+    <meta property="og:image:alt" content="Kurierom tatrzańskim. Narty i biało-czerwona flaga na tle Giewontu." />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="./src/style.css" />
     <script type="module" src="./src/badge.ts"></script>
     <script type="module" src="./src/main.ts"></script>
   </head>
   <body>
-    <!-- day: the day of December this was made for, 1 to 24. name: the title of that day. -->
-    <advent-badge day="1" name="Living fishtank"></advent-badge>
-    <main id="app"></main>
+    <main>
+      <canvas id="terrain" tabindex="0" aria-label="Giewont, narty i polska flaga. Strzałki obracają widok, plus i minus zmieniają zbliżenie, Home przywraca widok początkowy."></canvas>
+      <header>
+        <div class="summit">
+          <svg viewBox="0 0 84 36" aria-hidden="true">
+            <path d="M1 30 9 25 15 24 21 19 27 19 34 15 39 15 44 12 50 14 55 12 57 13 61 10 64 10 69 17 70 21 75 20 83 29M62 10V1M59 4H65" />
+            <path d="M15 30 28 24 33 23 43 15 40 22 32 28M42 25 50 17M47 29 58 16 55 23M57 27 63 13 66 23M63 18 62 26M67 28 71 24 77 30" />
+          </svg>
+          <div>Giewont<small>1894 m n.p.m.</small></div>
+        </div>
+        <nav aria-label="O pomniku">
+          <button id="story" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 6C9 4.1 5 4 2 4.5v14c3-.5 7-.4 10 1.5 3-1.9 7-2 10-1.5v-14c-3-.5-7-.4-10 1.5v14" />
+            </svg>
+            O kurierach
+          </button>
+          <button id="sound" aria-label="Dźwięk" aria-pressed="false" title="Włącz dźwięk">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M2 10v4m4-8v12m4-15v18m4-14v10m4-12v14m4-9v4" />
+              <path class="mute" d="M2 2 22 22" />
+            </svg>
+            <span>Dźwięk</span>
+          </button>
+        </nav>
+      </header>
+
+      <section class="dedication" aria-labelledby="title">
+        <p class="years">1939 – 1945</p>
+        <h1 id="title">Kurierom<br />tatrzańskim</h1>
+        <p class="inscription">Za każdą wiadomość przeniesioną przez Tatry.<br />Za każdego, kogo przeprowadziliście.</p>
+        <button id="play" disabled>
+          <svg viewBox="0 0 28 24" aria-hidden="true">
+            <path class="rise" d="M1 21 8 11 11 15 17 6 27 21H1M7 21 11 15M13.5 11 16 13 18 11 21 12M6 7V1M3 4 6 1 9 4" />
+            <path class="pause" d="M10 5V19M18 5V19" />
+            <path class="resume" d="M8 4 22 12 8 20Z" />
+            <path class="again" d="M4 4v6h6M4 10a9 9 0 1 1 2 8" />
+          </svg>
+          <span>Wypiętrz Tatry</span>
+        </button>
+        <p id="status" role="status"></p>
+      </section>
+
+      <footer>
+        <advent-badge day="11" name="Building monuments"></advent-badge>
+        <div class="interaction">
+          <div id="hint">
+            <svg viewBox="0 0 32 24" aria-hidden="true">
+              <path d="M10 7C5 8 2 9.5 2 12c0 3 6 5 14 5s14-2 14-5c0-2.5-3-4-8-5M13 13l4 4-4 4" />
+            </svg>
+            Przeciągnij, aby obrócić
+          </div>
+          <label id="elevation" hidden>Wypiętrzenie
+            <input id="uplift" type="range" min="0" max="100" step="1" value="100" />
+            <span id="percent" aria-hidden="true">100%</span>
+          </label>
+        </div>
+        <div class="view" role="group" aria-label="Widok">
+          <button id="out" aria-label="Oddal" title="Oddal (−)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16" /></svg>
+          </button>
+          <button id="in" aria-label="Przybliż" title="Przybliż (+)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16" /></svg>
+          </button>
+          <button id="reset" aria-label="Przywróć widok" title="Przywróć widok (Home)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8" /></svg>
+          </button>
+        </div>
+      </footer>
+    </main>
+
+    <dialog aria-labelledby="story-title">
+      <form method="dialog">
+        <button aria-label="Zamknij" autofocus>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" /></svg>
+        </button>
+      </form>
+      <article>
+        <p class="years">1939 – 1945</p>
+        <h2 id="story-title">Kurierzy tatrzańscy</h2>
+        <p class="lead">W ołówku można było ukryć mikrofilm. Potem trzeba go było przenieść przez Tatry.</p>
+        <p>W czasie wojny kurierzy utrzymywali przez Budapeszt łączność okupowanej Polski z&nbsp;polskim rządem na uchodźstwie. Przenosili meldunki i&nbsp;pieniądze. Przez granicę przeprowadzali też ludzi.</p>
+        <p>Jedna z&nbsp;dróg prowadziła z&nbsp;Zakopanego przez Przełęcz Kondracką i&nbsp;Kopę Kondracką do Doliny Cichej. Omijała szczyt Giewontu, który w&nbsp;tym pomniku jest symbolem Tatr.</p>
+        <p><strong>Helena Marusarzówna</strong>, narciarka i&nbsp;kurierka, została rozstrzelana w&nbsp;1941 roku w&nbsp;Pogórskiej Woli. <strong>Józef Krzeptowski „Ujek”</strong> co najmniej 58 razy przeszedł przez Tatry na trasie Zakopane – Budapeszt.</p>
+        <aside>
+          <p>Wypiętrzenie gór to symboliczny gest. Końcowy kształt masywu odtwarza numeryczny model terenu GUGiK.</p>
+          <h3>Muzeum Tatrzańskie</h3>
+          <a href="https://muzeumtatrzanskie.pl/kurierzy-tatrzanscy-placowki-zwz-ak-zagroda-na-odcinku-tatrzanskim-1939-1945/" target="_blank" rel="noopener">Kurierzy tatrzańscy w latach 1939–1945 ↗</a>
+          <a href="https://muzeumtatrzanskie.pl/pamieci-krola-kurierow-tatrzanskich-jozefowi-krzeptowskiemu-ujkowi-w-50-rocznice-smierci/" target="_blank" rel="noopener">Pamięci Józefa Krzeptowskiego ↗</a>
+        </aside>
+      </article>
+    </dialog>
   </body>
 </html>

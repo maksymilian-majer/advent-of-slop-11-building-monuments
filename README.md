@@ -1,32 +1,29 @@
-# My Advent of AI Slop entry
+# Kurierom tatrzańskim
 
-A template for [Advent of AI Slop](https://advent-of-slop.quesma.com): one small web page a day, 1 to 24 December
-2026, built with any AI tool and published on your own GitHub Pages. One copy of this template per day.
+[Zobacz pomnik na Giewoncie](https://maksymilian-majer.github.io/advent-of-slop-11-building-monuments/) · [Advent of AI Slop](https://advent-of-slop.quesma.com/), dzień 11 „Building monuments”
 
-1. **Use this template** (the green button above) to make your own copy. Owner: you. Visibility: public. Name: the
-   one shown behind the day's door, such as `advent-of-slop-01-living-fishtank`.
-2. Switch on publishing, as below.
-3. Tell your coding agent what you want to build, and give it the instructions shown next to the day's idea.
+Dwie drewniane narty i biało-czerwona flaga upamiętniają kurierów, którzy podczas II wojny światowej przenosili przez Tatry wiadomości i przeprowadzali ludzi. Giewont jest tu punktem orientacyjnym. Jedna z tras opisanych przez Muzeum Tatrzańskie prowadziła przez Przełęcz Kondracką i Kopę Kondracką ku Dolinie Cichej.
 
-## Publishing
+Wybierz **Wypiętrz Tatry**, żeby zobaczyć, jak z płaskiego terenu wyłania się masyw. Przeciągnij widok, by obejrzeć go z innej strony. Przycisk **Dźwięk** włącza wiatr i niski pomruk towarzyszący wypiętrzeniu.
 
-Every push to `main` publishes the page at `https://<you>.github.io/<repository>/`. GitHub needs it switched on
-once per repository:
+## Źródła
 
-- **Settings > Pages > Source: GitHub Actions**
-- or, with the GitHub CLI: `gh api -X POST "repos/{owner}/{repo}/pages" -f build_type=workflow`
+- Muzeum Tatrzańskie, [szlaki i działalność kurierów](https://muzeumtatrzanskie.pl/kurierzy-tatrzanscy-placowki-zwz-ak-zagroda-na-odcinku-tatrzanskim-1939-1945/) oraz [wspomnienie Józefa Krzeptowskiego „Ujka”](https://muzeumtatrzanskie.pl/pamieci-krola-kurierow-tatrzanskich-jozefowi-krzeptowskiemu-ujkowi-w-50-rocznice-smierci/).
+- GUGiK, [Numeryczny Model Terenu](https://www.geoportal.gov.pl/pl/dane/numeryczny-model-terenu-nmt/) z [usługi WCS GRID1](https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMT/GRID1/WCS/DigitalTerrainModelFormatTIFF?SERVICE=WCS&REQUEST=GetCapabilities). Wycinek współczesnego terenu o wymiarach 6,36 × 4,64 km próbkowano co 5 m, a w pobliżu szczytu co 1 m. Siatkę uproszczono, a krzyż powiększono dla czytelności.
+- Kroje [Cormorant Garamond](https://fontsource.org/fonts/cormorant-garamond) i [DM Sans](https://fontsource.org/fonts/dm-sans) z Fontsource. [Pliki fontów](./src/fonts/) i [licencje SIL OFL](./public/fonts/) są w repozytorium.
 
-If a "Publish" run failed before that, open it in the **Actions** tab and press **Re-run all jobs**.
+## Jak powstał pomnik
 
-## More
+Scena korzysta z [Three.js](https://threejs.org/) i [szablonu Quesmy](https://github.com/QuesmaOrg/advent-of-slop-template). Wypiętrzenie i inskrypcja to interpretacja artystyczna. Modele nart, wiązań i flagi, faktury skał, śnieg, mgła oraz dźwięk powstały proceduralnie.
 
-Step by step, from no GitHub account at all: [how to start](https://advent-of-slop.quesma.com/start/).
+Implementację przygotował Codex z modelem GPT‑6.3 Astra i trzema subagentami tego samego modelu. GPT‑6.3 Astra przeprowadził też dodatkową kontrolę jakości. Sol wspierał wstępne poszukiwania źródeł i pozyskanie danych.
 
-It is Vite and TypeScript with pnpm, and a workflow that publishes every push to `main`. What you build is yours
-to choose. Details for you and your agent: [AGENTS.md](AGENTS.md).
+Liczniki Codex dla implementacji przed wdrożeniem (12 grudnia 2026, 08:18:25 CET) wskazały 235 769 tokenów wejściowych bez pamięci podręcznej, 17 822 208 wejściowych z pamięci podręcznej i 64 005 wyjściowych. Zestawienie pomija osobną sesję kontroli jakości.
+
+## Uruchomienie lokalne
 
 ```sh
 pnpm install
-pnpm dev      # http://localhost:5173/
+pnpm dev
 pnpm build
 ```

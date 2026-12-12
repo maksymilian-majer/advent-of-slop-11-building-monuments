@@ -2,80 +2,54 @@ const site = 'https://advent-of-slop.quesma.com';
 
 const css = `
   nav {
-    position: fixed;
-    top: 0;
-    right: 0;
-    z-index: 2147483647;
+    position: relative;
     display: flex;
-    max-width: 100vw;
+    align-items: center;
+    font-weight: 450;
+    font-size: 12px;
+    color: #ede8dcd9;
     white-space: nowrap;
-    background: #0f3b2d;
-    font: 700 0.8125rem/1.2 system-ui, sans-serif;
   }
-  a,
-  button {
-    flex: none;
-  }
-  a {
-    padding: 0.35rem 0.6rem;
-    color: #f6ecd6;
+  a, button {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    color: inherit;
     text-decoration: none;
-  }
-  a:hover {
-    text-decoration: underline;
-  }
-  .site {
-    font-weight: 400;
-  }
-  .day {
-    background: #b8232f;
-  }
-  /* Always one row: where the window is too narrow for it, the name is cut short. */
-  .name {
-    flex: 0 1 auto;
-    min-width: 0;
-    overflow: hidden;
-    color: #e2ab2f;
-    text-overflow: ellipsis;
   }
   button {
     border: 0;
-    padding: 0.35rem 0.6rem;
     background: none;
-    color: #e2ab2f;
+    padding: 0;
     font: inherit;
-    text-align: left;
     cursor: pointer;
   }
-  button:hover {
-    text-decoration: underline;
-  }
-  .share {
-    background: #e2ab2f;
-    color: #1c1a17;
-  }
+  a:hover, button:hover { color: var(--gold) }
+  .day { padding: 0 12px; color: var(--gold); font-weight: 650 }
+  .day::before { content: ''; height: 12px; border-left: 1px solid var(--line); margin-right: 12px }
+  .share { justify-content: center; width: 40px }
+  .share svg { fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linejoin: round; stroke-linecap: round; width: 17px; height: 17px }
   .menu {
     position: absolute;
-    top: 100%;
+    bottom: 100%;
     right: 0;
-    display: flex;
-    flex-direction: column;
-    background: #0f3b2d;
+    min-width: 128px;
+    background: var(--ink);
+    border: 1px solid var(--line);
+    padding: 6px 16px;
+    font-size: 14px;
   }
-  .menu[hidden] {
-    display: none;
+  .menu a { gap: .75em }
+  svg { width: 1em; height: 1em; fill: currentColor }
+  @media (max-width: 970px) {
+    .name { display: none }
+    .day { padding: 0 4px 0 8px }
+    .day::before { margin-right: 8px }
+    .menu { left: 0; right: auto }
   }
-  .menu a,
-  .menu button {
-    display: flex;
-    align-items: center;
-    gap: 0.5em;
-    padding: 0.4rem 0.75rem;
-  }
-  svg {
-    width: 1em;
-    height: 1em;
-    fill: currentColor;
+  @media (max-width: 390px) {
+    nav { font-size: 11px }
+    .share { width: 32px }
   }
 `;
 
@@ -127,7 +101,10 @@ const button = (text: string): HTMLButtonElement => {
 // "Share", at the right end of the label: a click opens a list of the networks and "Copy link" under it. What is
 // shared is this page, under its own title.
 const share = (host: HTMLElement): [HTMLButtonElement, HTMLElement] => {
-  const opener = button('Share');
+  const opener = button('');
+  opener.setAttribute('aria-label', 'Udostępnij');
+  opener.title = 'Udostępnij';
+  opener.append(mark('M12 16V2m-5 5 5-5 5 5M5 10H3v12h18V10h-2'));
   opener.className = 'share';
   opener.setAttribute('aria-expanded', 'false');
   const menu = document.createElement('div');
@@ -141,7 +118,7 @@ const share = (host: HTMLElement): [HTMLButtonElement, HTMLElement] => {
     anchor.append(mark(icon), name);
     return { anchor, href };
   });
-  const copy = button('Copy link');
+  const copy = button('Kopiuj link');
   menu.append(...links.map(({ anchor }) => anchor), copy);
 
   const address = (): string => location.origin + location.pathname;
@@ -150,21 +127,28 @@ const share = (host: HTMLElement): [HTMLButtonElement, HTMLElement] => {
     shown = next;
     menu.hidden = !shown;
     opener.setAttribute('aria-expanded', String(shown));
-    copy.textContent = 'Copy link';
+    copy.textContent = 'Kopiuj link';
     // The page may have set its title since it loaded.
     if (shown) for (const { anchor, href } of links) anchor.href = href(address(), document.title);
   };
 
   opener.addEventListener('click', () => open(!shown));
   copy.addEventListener('click', async () => {
-    await navigator.clipboard.writeText(address());
-    copy.textContent = 'Link copied';
+    try {
+      await navigator.clipboard.writeText(address());
+      copy.textContent = 'Skopiowano';
+    } catch {
+      window.prompt('Skopiuj adres strony', address());
+    }
   });
   document.addEventListener('click', (event) => {
     if (!event.composedPath().includes(host)) open(false);
   });
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') open(false);
+    if (shown && event.key === 'Escape') {
+      open(false);
+      opener.focus();
+    }
   });
   return [opener, menu];
 };
@@ -190,8 +174,10 @@ class AdventBadge extends HTMLElement {
     const style = document.createElement('style');
     style.textContent = css;
     const label = document.createElement('nav');
+    label.setAttribute('aria-label', 'Advent of AI Slop');
     const door = link('day', `${site}/day/${day}/`, String(day));
-    door.setAttribute('aria-label', `Day ${day}`);
+    door.setAttribute('aria-label', `Dzień ${day} · ${name}`);
+    door.title = name;
     label.append(
       link('site', `${site}/`, 'Advent of AI Slop'),
       door,

@@ -1,0 +1,336 @@
+@font-face {
+  font-family: Cormorant;
+  src: url('./fonts/cormorant-garamond-latin-500-normal.woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: Cormorant;
+  src: url('./fonts/cormorant-garamond-latin-ext-500-normal.woff2');
+  unicode-range: U+0100-024F,U+1E00-1EFF;
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: Cormorant;
+  src: url('./fonts/cormorant-garamond-latin-500-italic.woff2');
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: Cormorant;
+  src: url('./fonts/cormorant-garamond-latin-ext-500-italic.woff2');
+  unicode-range: U+0100-024F,U+1E00-1EFF;
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DM Sans';
+  src: url('./fonts/dm-sans-latin-wght-normal.woff2');
+  font-weight: 100 1000;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DM Sans';
+  src: url('./fonts/dm-sans-latin-ext-wght-normal.woff2');
+  unicode-range: U+0100-024F,U+1E00-1EFF;
+  font-weight: 100 1000;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --gold: #efd2a6;
+  --paper: #fff9eb;
+  --ink: #0c1723;
+  --serif: Cormorant, 'Times New Roman', serif;
+  --margin: max(4.5vw, env(safe-area-inset-left), env(safe-area-inset-right));
+  --line: #eee4d341;
+  --footer: clamp(68px, 10vh, 102px);
+  font: 500 1rem/1.5 'DM Sans', sans-serif;
+  color: var(--paper);
+  background: var(--ink);
+}
+* { box-sizing: border-box }
+body, h1, h2, p { margin: 0 }
+[hidden] { display: none !important }
+button {
+  background: none;
+  padding: 0;
+  border: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  min-height: 44px;
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  transition: color .22s, background-color .22s;
+}
+button:hover, button[aria-pressed=true], a { color: var(--gold) }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px }
+svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+main {
+  isolation: isolate;
+  position: relative;
+  height: 100dvh;
+  min-height: 470px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: env(safe-area-inset-top) var(--margin) env(safe-area-inset-bottom);
+}
+#terrain, main::before, #poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+}
+#terrain { cursor: grab; touch-action: none }
+#terrain:active { cursor: grabbing }
+#terrain:focus-visible { outline-offset: -4px }
+#poster { object-fit: cover; object-position: 88% 40% }
+main::before {
+  content: '';
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(0deg, #06101af7, #06101a00 22%),
+    linear-gradient(90deg, #060f1de0, #07111fcf 25%, #06111fa3 37%, transparent 56%),
+    linear-gradient(180deg, #020a1399, transparent 17%);
+}
+header, footer, nav, .summit, .view, #hint, #elevation {
+  display: flex;
+  align-items: center;
+}
+header, footer { justify-content: space-between }
+header { height: clamp(76px, 13vh, 135px) }
+.summit {
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  gap: 15px;
+}
+.summit svg { width: 82px; height: auto; stroke-width: 1.25; color: var(--gold) }
+.summit small {
+  display: block;
+  font-size: 10px;
+  margin-top: 1px;
+  letter-spacing: .17em;
+  font-weight: 500;
+  color: #e6e1d8;
+}
+nav { font-size: 14px; gap: clamp(24px, 4vw, 76px) }
+#sound[aria-pressed=true] .mute { display: none }
+#sound .mute { filter: drop-shadow(0 2px 0 #262128) }
+
+.dedication {
+  align-self: flex-start;
+  margin: 0 0 2vh 2.8vw;
+  pointer-events: none;
+  text-shadow: 0 2px 25px #050e1b4d;
+}
+.years {
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: clamp(12px, 1vw, 16px);
+  letter-spacing: .23em;
+  font-weight: 600;
+}
+.years::before {
+  content: '';
+  width: 36px;
+  height: 6px;
+  background: linear-gradient(#fff9ee 50%, #be3044 50%);
+}
+h1 {
+  font: 500 min(8.15vw, 13.4vh)/.91 var(--serif);
+  letter-spacing: -.046em;
+  margin: .22em 0 .25em -.034em;
+}
+.inscription {
+  font: italic 500 clamp(20px, min(1.82vw, 3.2vh), 33px)/1.31 var(--serif);
+  text-shadow: 0 1px 6px #050d19;
+}
+#play {
+  pointer-events: auto;
+  min-width: 17.4em;
+  margin-top: clamp(20px, 4.5vh, 56px);
+  padding: 0 1.8rem;
+  height: clamp(48px, 6.6vh, 62px);
+  color: #15202d;
+  background: var(--gold);
+  border-radius: 2px;
+  font-weight: 700;
+  letter-spacing: .11em;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+#play:hover { background: var(--paper) }
+#play svg { width: 28px; height: 24px; stroke-width: 1.6 }
+#play .pause { stroke-width: 3.5 }
+:where(#play) path { display: none }
+#play:not([data-mode]) .rise, [data-mode=pause] .pause, [data-mode=resume] .resume, [data-mode=again] .again {
+  display: block;
+}
+#status:empty { display: none }
+#status { font-size: 13px; margin-top: 20px; color: var(--gold) }
+footer {
+  position: relative;
+  border-top: 1px solid var(--line);
+  height: var(--footer);
+  font-size: 13px;
+  color: #f2ede4de;
+}
+.interaction { position: absolute; left: 50%; transform: translateX(-50%) }
+#hint, #elevation { gap: 12px; white-space: nowrap }
+#hint svg { width: 30px; height: 24px; color: var(--gold) }
+#percent { font-variant-numeric: tabular-nums; min-width: 4ch }
+#uplift {
+  width: min(18vw, 340px);
+  height: 38px;
+  margin: 0;
+  cursor: pointer;
+  appearance: none;
+  background: linear-gradient(90deg, var(--gold) var(--value,100%), #fff5 0) center / 100% 2px no-repeat;
+}
+#uplift::-webkit-slider-thumb {
+  appearance: none;
+  background: var(--gold);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+#uplift::-moz-range-thumb { background: var(--gold); border: none }
+.view { margin-right: -10px }
+.view button:disabled { opacity: .48; cursor: default }
+#reset { position: relative; margin-left: 22px }
+#reset::before {
+  content: '';
+  position: absolute;
+  left: -11px;
+  width: 1px;
+  height: 18px;
+  background: var(--line);
+}
+
+dialog {
+  --padding: clamp(24px, 5vw, 64px);
+  width: min(92vw, 660px);
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+  background: #101c29;
+  color: var(--paper);
+  overscroll-behavior: contain;
+}
+dialog::backdrop { background: #030811ab }
+dialog form { position: sticky; top: max(12px, env(safe-area-inset-top)); height: 0; text-align: right; padding-right: 12px }
+dialog button { background: #101c29f0; border-radius: 50% }
+article { padding: calc(var(--padding) + 32px) var(--padding) var(--padding); line-height: 1.65; font-weight: 400 }
+h2 { font: 500 clamp(36px, 4.8vw, 64px)/1.05 var(--serif); letter-spacing: -.035em; margin: .45em 0 }
+.lead { font: italic 500 clamp(23px, 2.3vw, 28px)/1.2 var(--serif); color: var(--gold) }
+article p + p { margin-top: 1.2em }
+aside { border-top: 1px solid var(--line); margin-top: 2.4em; padding-top: 1.4em; font-size: 14px }
+h3 { margin: 2em 0 .4em; font-size: 12px; text-transform: uppercase; letter-spacing: .15em }
+aside a { display: block; padding-block: .35em; text-underline-offset: .3em }
+
+@media (max-width: 1100px) {
+  .interaction { left: 54% }
+  #uplift { width: 16vw }
+}
+@media (max-height: 570px) and (orientation: landscape) {
+  :root { --footer: 52px }
+  header { height: 58px }
+  main { min-height: 350px }
+  .dedication { margin-bottom: 0 }
+  h1 { font-size: min(8.5vw, 13.5vh); margin-block: .15em .2em }
+  .inscription { font-size: 18px }
+  #play { margin-top: 15px; height: 44px; padding-inline: 20px; font-size: 12px }
+}
+@media (max-height: 349px) and (orientation: landscape) {
+  :root { --footer: 44px }
+  header { height: 46px }
+  main { min-height: 310px }
+  .inscription { font-size: 15px }
+  #play { margin-top: 10px }
+}
+@media (orientation: portrait) {
+  :root { --margin: 6vw; --footer: clamp(56px, 7.5dvh, 84px) }
+  main { min-height: 535px }
+  main::before {
+    background: linear-gradient(0deg, #06101afb 0, #06101abf 22%, transparent 46%),
+      linear-gradient(30deg, #06101af0 20%, transparent 52%),
+      linear-gradient(180deg, #020a1366, transparent 24%);
+  }
+  header { height: clamp(66px, 10vh, 100px) }
+  .dedication { margin: auto 0 clamp(16px, 4dvh, 60px) }
+  h1 { font-size: min(15vw, 7.9dvh); margin-block: .18em .21em }
+  .inscription { font-size: min(4.5vw, 2.6dvh); line-height: 1.22 }
+  #play { margin-top: 2.6dvh; height: clamp(44px, 5.5dvh, 58px); font-size: 12px; padding-inline: 22px }
+  .years { font-size: 11px; gap: 14px }
+  .years::before { width: 30px }
+  .interaction { font-size: 12px; left: 50% }
+  #poster { object-position: 77% 29% }
+}
+@media (max-width: 820px) {
+  .summit { font-size: 12px; gap: 9px }
+  .summit svg { width: 54px }
+  .summit small { font-size: 8px }
+  nav { font-size: 13px; gap: 12px; margin-right: -10px }
+  nav button { gap: 7px }
+  nav svg { width: 18px }
+  #sound span { display: none }
+  footer { font-size: 12px }
+  #reset { margin-left: 8px }
+  #reset::before { left: -4px }
+}
+@media (max-width: 680px) {
+  .interaction { top: 17%; transform: translate(-50%, -50%) }
+  footer { position: static }
+  #hint { font-size: 11px; gap: 8px; text-shadow: 0 1px 5px #06101a }
+  #hint svg { width: 22px }
+  #uplift { width: 35vw }
+}
+@media (max-width: 680px) and (orientation: landscape) {
+  footer { position: relative }
+  .interaction { top: 50%; left: 52%; transform: translate(-50%, -50%) }
+  #uplift { width: 17vw }
+  #hint { font-size: 11px }
+  #elevation { font-size: 0 }
+  #percent { font-size: 12px }
+}
+@media (max-width: 565px) and (orientation: landscape) {
+  #hint { width: 17vw; white-space: normal; font-size: 10px; text-align: center }
+  #hint svg, #percent { display: none }
+  #elevation { gap: 0 }
+  #uplift { width: 17vw }
+  .inscription { font-size: 3vw }
+}
+@media (max-width: 360px) {
+  .summit svg { width: 42px }
+  #story svg { display: none }
+  nav { gap: 3px }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important }
+}
