@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#0c1723" />
-    <title>Kurierom tatrzańskim · Giewont 1939–1945</title>
+    <title data-en="To the Tatra Couriers · Giewont 1939–1945">Kurierom tatrzańskim · Giewont 1939–1945</title>
     <meta name="description" content="Wypiętrz Tatry i odsłoń wirtualny pomnik kurierów, którzy podczas II wojny światowej przenosili meldunki i przeprowadzali ludzi przez góry." />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pl_PL" />
@@ -14,6 +14,17 @@
     <meta property="og:image" content="%VITE_SITE_URL%/preview.png" />
     <meta property="og:image:alt" content="Kurierom tatrzańskim. Narty i biało-czerwona flaga na tle Giewontu." />
     <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      // Choose the language before the first paint, even while the 3D module loads.
+      const languageKey = 'advent-of-slop-11-building-monuments.language'
+      let language = /^pl(-|$)/i.test(navigator.language) ? 'pl' : 'en'
+      try {
+        const saved = localStorage.getItem(languageKey)
+        if (saved === 'pl' || saved === 'en') language = saved
+      } catch {}
+      document.documentElement.lang = language
+      if (language === 'en') document.title = document.querySelector('title').dataset.en
+    </script>
     <link rel="stylesheet" href="./src/style.css" />
     <script type="module" src="./src/badge.ts"></script>
     <script type="module" src="./src/main.ts"></script>
@@ -27,29 +38,50 @@
             <path d="M1 30 9 25 15 24 21 19 27 19 34 15 39 15 44 12 50 14 55 12 57 13 61 10 64 10 69 17 70 21 75 20 83 29M62 10V1M59 4H65" />
             <path d="M15 30 28 24 33 23 43 15 40 22 32 28M42 25 50 17M47 29 58 16 55 23M57 27 63 13 66 23M63 18 62 26M67 28 71 24 77 30" />
           </svg>
-          <div>Giewont<small>1894 m n.p.m.</small></div>
+          <div>Giewont<small lang="pl">1894 m n.p.m.</small><small lang="en">1,894 m a.s.l.</small></div>
         </div>
         <nav aria-label="O pomniku">
           <button id="story" aria-haspopup="dialog">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 6C9 4.1 5 4 2 4.5v14c3-.5 7-.4 10 1.5 3-1.9 7-2 10-1.5v-14c-3-.5-7-.4-10 1.5v14" />
             </svg>
-            O kurierach
+            <span lang="pl">O kurierach</span>
+            <span lang="en">The couriers</span>
           </button>
           <button id="sound" aria-label="Dźwięk" aria-pressed="false" title="Włącz dźwięk">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M2 10v4m4-8v12m4-15v18m4-14v10m4-12v14m4-9v4" />
               <path class="mute" d="M2 2 22 22" />
             </svg>
-            <span>Dźwięk</span>
+            <span lang="pl">Dźwięk</span><span lang="en">Sound</span>
           </button>
+          <div class="language" role="group" aria-label="Język">
+            <button lang="pl" aria-label="Polski" title="Polski">
+              <svg viewBox="0 0 30 18" aria-hidden="true">
+                <path fill="#fff" d="M0 0h30v18H0z" />
+                <path fill="#dc143c" d="M0 9h30v9H0z" />
+              </svg>
+              <span>PL</span>
+            </button>
+            <button lang="en" aria-label="English" title="English">
+              <svg viewBox="0 0 30 18" aria-hidden="true">
+                <path fill="#012169" d="M0 0h30v18H0z" />
+                <path stroke="white" stroke-width="4" d="M0 0l30 18M0 18 30 0" />
+                <path fill="#c8102e" d="M0 0v1.5L12.5 9H15ZM15 9h2.5L30 1.5V0ZM15 9l15 9v-1.5L17.5 9ZM15 9 0 18h2.5L15 10.5Z" />
+                <path stroke="white" stroke-width="6" d="M15 0v18M0 9h30" />
+                <path stroke="#c8102e" stroke-width="3.6" d="M15 0v18M0 9h30" />
+              </svg>
+              <span>EN</span>
+            </button>
+          </div>
         </nav>
       </header>
 
       <section class="dedication" aria-labelledby="title">
         <p class="years">1939 – 1945</p>
-        <h1 id="title">Kurierom<br />tatrzańskim</h1>
-        <p class="inscription">Za każdą wiadomość przeniesioną przez Tatry.<br />Za każdego, kogo przeprowadziliście.</p>
+        <h1 id="title"><span lang="pl">Kurierom<br />tatrzańskim</span><span lang="en">To the Tatra<br />Couriers</span></h1>
+        <p class="inscription" lang="pl">Za każdą wiadomość przeniesioną przez Tatry.<br />Za każdego, kogo przeprowadziliście.</p>
+        <p class="inscription" lang="en">For every message you carried across the Tatras.<br />For every person you guided to safety.</p>
         <button id="play" disabled>
           <svg viewBox="0 0 28 24" aria-hidden="true">
             <path class="rise" d="M1 21 8 11 11 15 17 6 27 21H1M7 21 11 15M13.5 11 16 13 18 11 21 12M6 7V1M3 4 6 1 9 4" />
@@ -57,7 +89,7 @@
             <path class="resume" d="M8 4 22 12 8 20Z" />
             <path class="again" d="M4 4v6h6M4 10a9 9 0 1 1 2 8" />
           </svg>
-          <span>Wypiętrz Tatry</span>
+          <span><span lang="pl">Wypiętrz Tatry</span><span lang="en">Raise the Tatras</span></span>
         </button>
         <p id="status" role="status"></p>
       </section>
@@ -69,9 +101,12 @@
             <svg viewBox="0 0 32 24" aria-hidden="true">
               <path d="M10 7C5 8 2 9.5 2 12c0 3 6 5 14 5s14-2 14-5c0-2.5-3-4-8-5M13 13l4 4-4 4" />
             </svg>
-            Przeciągnij, aby obrócić
+            <span lang="pl">Przeciągnij, aby obrócić</span>
+            <span lang="en">Drag to rotate</span>
           </div>
-          <label id="elevation" hidden>Wypiętrzenie
+          <label id="elevation" hidden>
+            <span lang="pl">Wypiętrzenie</span>
+            <span lang="en">Uplift</span>
             <input id="uplift" type="range" min="0" max="100" step="1" value="100" />
             <span id="percent" aria-hidden="true">100%</span>
           </label>
@@ -98,16 +133,32 @@
       </form>
       <article>
         <p class="years">1939 – 1945</p>
-        <h2 id="story-title">Kurierzy tatrzańscy</h2>
-        <p class="lead">W ołówku można było ukryć mikrofilm. Potem trzeba go było przenieść przez Tatry.</p>
-        <p>W czasie wojny kurierzy utrzymywali przez Budapeszt łączność okupowanej Polski z&nbsp;polskim rządem na uchodźstwie. Przenosili meldunki i&nbsp;pieniądze. Przez granicę przeprowadzali też ludzi.</p>
-        <p>Jedna z&nbsp;dróg prowadziła z&nbsp;Zakopanego przez Przełęcz Kondracką i&nbsp;Kopę Kondracką do Doliny Cichej. Omijała szczyt Giewontu, który w&nbsp;tym pomniku jest symbolem Tatr.</p>
-        <p><strong>Helena Marusarzówna</strong>, narciarka i&nbsp;kurierka, została rozstrzelana w&nbsp;1941 roku w&nbsp;Pogórskiej Woli. <strong>Józef Krzeptowski „Ujek”</strong> co najmniej 58 razy przeszedł przez Tatry na trasie Zakopane – Budapeszt.</p>
+        <h2 id="story-title"><span lang="pl">Kurierzy tatrzańscy</span><span lang="en">The Tatra Couriers</span></h2>
+        <div lang="pl">
+          <p class="lead">W ołówku można było ukryć mikrofilm. Potem trzeba go było przenieść przez Tatry.</p>
+          <p>W czasie wojny kurierzy utrzymywali przez Budapeszt łączność okupowanej Polski z&nbsp;polskim rządem na uchodźstwie. Przenosili meldunki i&nbsp;pieniądze. Przez granicę przeprowadzali też ludzi.</p>
+          <p>Jedna z&nbsp;dróg prowadziła z&nbsp;Zakopanego przez Przełęcz Kondracką i&nbsp;Kopę Kondracką do Doliny Cichej. Omijała szczyt Giewontu, który w&nbsp;tym pomniku jest symbolem Tatr.</p>
+          <p><strong>Helena Marusarzówna</strong>, narciarka i&nbsp;kurierka, została rozstrzelana w&nbsp;1941 roku w&nbsp;Pogórskiej Woli. <strong>Józef Krzeptowski „Ujek”</strong> co najmniej 58 razy przeszedł przez Tatry na trasie Zakopane – Budapeszt.</p>
+        </div>
+        <div lang="en">
+          <p class="lead">You could hide a strip of microfilm in a pencil. Then you had to carry it across the Tatras.</p>
+          <p>During the Second World War, the couriers kept occupied Poland in touch with the Polish government in exile via Budapest. They carried dispatches and money and guided people across the border.</p>
+          <p>One route led from Zakopane over Przełęcz Kondracka and Kopa Kondracka into Dolina Cicha. It skirted the summit of Giewont, which stands here as a symbol of the Tatras.</p>
+          <p><strong>Helena Marusarzówna</strong>, a skier and courier, was executed by firing squad in Pogórska Wola in 1941. <strong>Józef “Ujek” Krzeptowski</strong> crossed the Tatras at least 58 times on the route between Zakopane and Budapest.</p>
+        </div>
         <aside>
-          <p>Wypiętrzenie gór to symboliczny gest. Końcowy kształt masywu odtwarza numeryczny model terenu GUGiK.</p>
-          <h3>Muzeum Tatrzańskie</h3>
-          <a href="https://muzeumtatrzanskie.pl/kurierzy-tatrzanscy-placowki-zwz-ak-zagroda-na-odcinku-tatrzanskim-1939-1945/" target="_blank" rel="noopener">Kurierzy tatrzańscy w latach 1939–1945 ↗</a>
-          <a href="https://muzeumtatrzanskie.pl/pamieci-krola-kurierow-tatrzanskich-jozefowi-krzeptowskiemu-ujkowi-w-50-rocznice-smierci/" target="_blank" rel="noopener">Pamięci Józefa Krzeptowskiego ↗</a>
+          <p lang="pl">Wypiętrzenie gór to symboliczny gest. Końcowy kształt masywu odtwarza numeryczny model terenu GUGiK.</p>
+          <p lang="en">Raising the mountains is a symbolic gesture. The final shape of the massif comes from a digital terrain model by Poland’s Head Office of Geodesy and Cartography (GUGiK).</p>
+          <h3 lang="pl">Muzeum Tatrzańskie</h3>
+          <h3 lang="en">The Tatra Museum · in Polish</h3>
+          <a href="https://muzeumtatrzanskie.pl/kurierzy-tatrzanscy-placowki-zwz-ak-zagroda-na-odcinku-tatrzanskim-1939-1945/" target="_blank" rel="noopener" hreflang="pl">
+            <span lang="pl">Kurierzy tatrzańscy w latach 1939–1945 ↗</span>
+            <span lang="en">The Tatra couriers, 1939–1945 ↗</span>
+          </a>
+          <a href="https://muzeumtatrzanskie.pl/pamieci-krola-kurierow-tatrzanskich-jozefowi-krzeptowskiemu-ujkowi-w-50-rocznice-smierci/" target="_blank" rel="noopener" hreflang="pl">
+            <span lang="pl">Pamięci Józefa Krzeptowskiego ↗</span>
+            <span lang="en">In memory of Józef Krzeptowski ↗</span>
+          </a>
         </aside>
       </article>
     </dialog>

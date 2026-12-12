@@ -1,3 +1,4 @@
+import { english, onLanguageChange } from './language'
 import { createTerrain, type TerrainState } from './terrain'
 import { createWind } from './sound'
 
@@ -9,10 +10,55 @@ const range = document.querySelector<HTMLInputElement>('#uplift')!
 const percent = document.querySelector('#percent')!
 const zoomIn = document.querySelector<HTMLButtonElement>('#in')!
 const zoomOut = document.querySelector<HTMLButtonElement>('#out')!
+const status = document.querySelector('#status')!
 const reduce = matchMedia('(prefers-reduced-motion: reduce)')
 const state: TerrainState = { uplift: 1, yaw: 0, pitch: 0, zoom: 0, time: 0 }
 let wind: ReturnType<typeof createWind> | undefined
 let playing = false
+
+function soundLabel() {
+  const muted = sound.ariaPressed !== 'true'
+  sound.ariaLabel = english ? 'Sound' : 'Dźwięk'
+  sound.title = english
+    ? (muted ? 'Enable sound' : 'Mute sound')
+    : (muted ? 'Włącz dźwięk' : 'Wyłącz dźwięk')
+}
+
+function playLabel() {
+  const raise = english ? 'Raise the Tatras' : 'Wypiętrz Tatry'
+  const text = play.querySelector('span')!
+  if (playing) {
+    play.dataset.mode = 'pause'
+    text.textContent = english ? 'Pause' : 'Wstrzymaj'
+  } else if (state.uplift < 1) {
+    play.dataset.mode = 'resume'
+    text.textContent = reduce.matches ? raise : (english ? 'Resume' : 'Wznów')
+  } else if (reduce.matches || !range.parentElement!.hidden) {
+    play.dataset.mode = 'again'
+    text.textContent = reduce.matches
+      ? (english ? 'Flatten terrain' : 'Spłaszcz teren')
+      : (english ? 'Replay' : 'Powtórz')
+  } else {
+    delete play.dataset.mode
+    text.textContent = raise
+  }
+}
+
+function showStatus() {
+  const image = document.querySelector<HTMLImageElement>('#poster')
+  if (image) {
+    image.alt = english ? 'Skis and the Polish flag against the backdrop of Giewont' : 'Narty i biało-czerwona flaga na tle Giewontu'
+    status.textContent = english ? 'Still image · 3D model unavailable' : 'Widok statyczny · model 3D jest niedostępny'
+  } else if (sound.disabled) {
+    status.textContent = english ? 'Sound is unavailable in this browser.' : 'Dźwięk jest niedostępny w tej przeglądarce.'
+  }
+}
+
+onLanguageChange(() => {
+  soundLabel()
+  playLabel()
+  showStatus()
+})
 
 document.querySelector('#story')!.addEventListener('click', () => {
   story.showModal()
@@ -31,10 +77,10 @@ sound.addEventListener('click', async () => {
     await wind.enable(on)
     wind.moving(playing)
     sound.ariaPressed = String(on)
-    sound.title = on ? 'Wyłącz dźwięk' : 'Włącz dźwięk'
+    soundLabel()
   } catch {
     sound.disabled = true
-    document.querySelector('#status')!.textContent = 'Dźwięk jest niedostępny w tej przeglądarce.'
+    showStatus()
   }
 })
 
@@ -121,15 +167,9 @@ async function start() {
   function playback(run: boolean) {
     playing = run
     wind?.moving(run)
-    const mode = run ? 'pause' : state.uplift === 1 ? 'again' : 'resume'
-    play.dataset.mode = mode
-    play.querySelector('span')!.textContent = {
-      pause: 'Wstrzymaj',
-      again: reduce.matches ? 'Spłaszcz teren' : 'Powtórz',
-      resume: reduce.matches ? 'Wypiętrz Tatry' : 'Wznów',
-    }[mode]
+    playLabel()
   }
-  if (reduce.matches) playback(false)
+  playLabel()
   play.addEventListener('click', () => {
     document.querySelector('#hint')!.setAttribute('hidden', '')
     document.querySelector('#elevation')!.removeAttribute('hidden')
@@ -150,12 +190,7 @@ async function start() {
     progress = Math.acos(1 - 2 * state.uplift) / Math.PI
     playback(false)
   })
-  reduce.addEventListener('change', () => {
-    if (!reduce.matches && range.parentElement!.hidden) {
-      delete play.dataset.mode
-      play.querySelector('span')!.textContent = 'Wypiętrz Tatry'
-    } else playback(false)
-  })
+  reduce.addEventListener('change', () => playback(false))
 
   const observer = new ResizeObserver(() => {
     scene.resize()
@@ -191,7 +226,6 @@ function poster() {
   if (!canvas.isConnected) return
   const image = new Image()
   image.id = 'poster'
-  image.alt = 'Narty i biało-czerwona flaga na tle Giewontu'
   const mobile = matchMedia('(orientation: portrait)')
   const load = () => { image.src = mobile.matches ? './pomnik-mobile.webp' : './pomnik.webp' }
   mobile.addEventListener('change', load)
@@ -202,7 +236,7 @@ function poster() {
   playing = false
   document.querySelector('.interaction')!.setAttribute('hidden', '')
   document.querySelector('.view')!.setAttribute('hidden', '')
-  document.querySelector('#status')!.textContent = 'Widok statyczny · model 3D jest niedostępny'
+  showStatus()
 }
 canvas.addEventListener('webglcontextlost', poster)
 start().catch(poster)

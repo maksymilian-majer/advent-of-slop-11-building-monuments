@@ -55,6 +55,8 @@
 }
 * { box-sizing: border-box }
 body, h1, h2, p { margin: 0 }
+:root:lang(pl) [lang=en]:not(button),
+:root:lang(en) [lang=pl]:not(button),
 [hidden] { display: none !important }
 button {
   background: none;
@@ -139,6 +141,26 @@ nav { font-size: 14px; gap: clamp(24px, 4vw, 76px) }
 #sound[aria-pressed=true] .mute { display: none }
 #sound .mute { filter: drop-shadow(0 2px 0 #262128) }
 
+.language { display: flex; gap: 5px }
+.language button {
+  position: relative;
+  gap: 7px;
+  padding-inline: 5px;
+  font-size: 11px;
+  letter-spacing: .08em;
+  font-weight: 650;
+}
+.language button::after {
+  content: '';
+  position: absolute;
+  inset: auto 5px 7px;
+  height: 1px;
+  background: transparent;
+}
+.language button[aria-pressed=true]::after { background: var(--gold) }
+.language svg { width: 20px; height: 12px; stroke: none; box-shadow: 0 0 0 1px #fff3 }
+.language button[aria-pressed=false]:not(:hover) { opacity: .7 }
+
 .dedication {
   align-self: flex-start;
   margin: 0 0 2vh 2.8vw;
@@ -183,6 +205,7 @@ h1 {
   font-size: 13px;
   text-transform: uppercase;
 }
+#play:lang(en) { min-width: 18.3em }
 #play:hover { background: var(--paper) }
 #play svg { width: 28px; height: 24px; stroke-width: 1.6 }
 #play .pause { stroke-width: 3.5 }
@@ -249,7 +272,7 @@ dialog button { background: #101c29f0; border-radius: 50% }
 article { padding: calc(var(--padding) + 32px) var(--padding) var(--padding); line-height: 1.65; font-weight: 400 }
 h2 { font: 500 clamp(36px, 4.8vw, 64px)/1.05 var(--serif); letter-spacing: -.035em; margin: .45em 0 }
 .lead { font: italic 500 clamp(23px, 2.3vw, 28px)/1.2 var(--serif); color: var(--gold) }
-article p + p { margin-top: 1.2em }
+article div p + p { margin-top: 1.2em }
 aside { border-top: 1px solid var(--line); margin-top: 2.4em; padding-top: 1.4em; font-size: 14px }
 h3 { margin: 2em 0 .4em; font-size: 12px; text-transform: uppercase; letter-spacing: .15em }
 aside a { display: block; padding-block: .35em; text-underline-offset: .3em }
@@ -285,6 +308,7 @@ aside a { display: block; padding-block: .35em; text-underline-offset: .3em }
   header { height: clamp(66px, 10vh, 100px) }
   .dedication { margin: auto 0 clamp(16px, 4dvh, 60px) }
   h1 { font-size: min(15vw, 7.9dvh); margin-block: .18em .21em }
+  h1:lang(en) { font-size: min(15vw, 7.25dvh) }
   .inscription { font-size: min(4.5vw, 2.6dvh); line-height: 1.22 }
   #play { margin-top: 2.6dvh; height: clamp(44px, 5.5dvh, 58px); font-size: 12px; padding-inline: 22px }
   .years { font-size: 11px; gap: 14px }
@@ -299,7 +323,9 @@ aside a { display: block; padding-block: .35em; text-underline-offset: .3em }
   nav { font-size: 13px; gap: 12px; margin-right: -10px }
   nav button { gap: 7px }
   nav svg { width: 18px }
-  #sound span { display: none }
+  #sound span, .language span { display: none }
+  .language { gap: 0 }
+  .language button::after { inset-inline: 10px }
   footer { font-size: 12px }
   #reset { margin-left: 8px }
   #reset::before { left: -4px }
@@ -326,10 +352,12 @@ aside a { display: block; padding-block: .35em; text-underline-offset: .3em }
   #uplift { width: 17vw }
   .inscription { font-size: 3vw }
 }
+@media (max-width: 470px) {
+  nav { gap: 0 }
+  #story span { display: none }
+}
 @media (max-width: 360px) {
-  .summit svg { width: 42px }
-  #story svg { display: none }
-  nav { gap: 3px }
+  .summit svg { display: none }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important }

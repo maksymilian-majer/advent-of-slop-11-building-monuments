@@ -1,3 +1,5 @@
+import { english, onLanguageChange } from './language';
+
 const site = 'https://advent-of-slop.quesma.com';
 
 const css = `
@@ -102,8 +104,6 @@ const button = (text: string): HTMLButtonElement => {
 // shared is this page, under its own title.
 const share = (host: HTMLElement): [HTMLButtonElement, HTMLElement] => {
   const opener = button('');
-  opener.setAttribute('aria-label', 'Udostępnij');
-  opener.title = 'Udostępnij';
   opener.append(mark('M12 16V2m-5 5 5-5 5 5M5 10H3v12h18V10h-2'));
   opener.className = 'share';
   opener.setAttribute('aria-expanded', 'false');
@@ -118,7 +118,12 @@ const share = (host: HTMLElement): [HTMLButtonElement, HTMLElement] => {
     anchor.append(mark(icon), name);
     return { anchor, href };
   });
-  const copy = button('Kopiuj link');
+  const copy = button('');
+  onLanguageChange(() => {
+    opener.title = english ? 'Share' : 'Udostępnij';
+    opener.ariaLabel = opener.title;
+    copy.textContent = english ? 'Copy link' : 'Kopiuj link';
+  });
   menu.append(...links.map(({ anchor }) => anchor), copy);
 
   const address = (): string => location.origin + location.pathname;
@@ -127,7 +132,7 @@ const share = (host: HTMLElement): [HTMLButtonElement, HTMLElement] => {
     shown = next;
     menu.hidden = !shown;
     opener.setAttribute('aria-expanded', String(shown));
-    copy.textContent = 'Kopiuj link';
+    copy.textContent = english ? 'Copy link' : 'Kopiuj link';
     // The page may have set its title since it loaded.
     if (shown) for (const { anchor, href } of links) anchor.href = href(address(), document.title);
   };
@@ -136,9 +141,9 @@ const share = (host: HTMLElement): [HTMLButtonElement, HTMLElement] => {
   copy.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(address());
-      copy.textContent = 'Skopiowano';
+      copy.textContent = english ? 'Copied' : 'Skopiowano';
     } catch {
-      window.prompt('Skopiuj adres strony', address());
+      window.prompt(english ? 'Copy the page address' : 'Skopiuj adres strony', address());
     }
   });
   document.addEventListener('click', (event) => {
@@ -176,7 +181,7 @@ class AdventBadge extends HTMLElement {
     const label = document.createElement('nav');
     label.setAttribute('aria-label', 'Advent of AI Slop');
     const door = link('day', `${site}/day/${day}/`, String(day));
-    door.setAttribute('aria-label', `Dzień ${day} · ${name}`);
+    onLanguageChange(() => { door.ariaLabel = `${english ? 'Day' : 'Dzień'} ${day} · ${name}`; });
     door.title = name;
     label.append(
       link('site', `${site}/`, 'Advent of AI Slop'),

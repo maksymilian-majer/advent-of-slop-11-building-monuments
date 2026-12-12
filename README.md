@@ -6,6 +6,8 @@ Dwie drewniane narty i biało-czerwona flaga upamiętniają kurierów, którzy p
 
 Wybierz **Wypiętrz Tatry**, żeby zobaczyć, jak z płaskiego terenu wyłania się masyw. Przeciągnij widok, by obejrzeć go z innej strony. Przycisk **Dźwięk** włącza wiatr i niski pomruk towarzyszący wypiętrzeniu.
 
+Jeśli głównym językiem przeglądarki jest polski, strona otwiera się po polsku. W pozostałych przypadkach wyświetla się po angielsku. Flagi w nagłówku pozwalają zmienić język w trakcie animacji. Przeglądarka zapamiętuje wybór, jeśli zezwala na zapis lokalny.
+
 ## Źródła
 
 - Muzeum Tatrzańskie, [szlaki i działalność kurierów](https://muzeumtatrzanskie.pl/kurierzy-tatrzanscy-placowki-zwz-ak-zagroda-na-odcinku-tatrzanskim-1939-1945/) oraz [wspomnienie Józefa Krzeptowskiego „Ujka”](https://muzeumtatrzanskie.pl/pamieci-krola-kurierow-tatrzanskich-jozefowi-krzeptowskiemu-ujkowi-w-50-rocznice-smierci/).
